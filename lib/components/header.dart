@@ -14,8 +14,8 @@ class Header extends StatelessWidget {
         Center(child: CustomText(
           text: title.toUpperCase(),
           color: AppColors.primary,
-          size: 25,
-          spacing: 10,
+          size: 20,
+          spacing: 5,
         )),
         Gap(10),
         Image.asset("assets/svgs/line.png",width: 190,color: Colors.black,),

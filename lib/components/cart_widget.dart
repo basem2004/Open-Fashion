@@ -6,16 +6,23 @@ import '../core/appColors.dart';
 import '../screens/checkout.dart';
 import 'custom_text.dart';
 class CartWidget extends StatefulWidget {
-  const CartWidget({super.key, required this.image, required this.name, required this.price, required this.description, required this.onChanged});
+  const CartWidget({super.key, required this.image, required this.name, required this.price, required this.description, required this.onChanged, required this.qty});
   final String image,name,description;
   final int price;
   final Function(int) onChanged;
+  final int qty;
   @override
   State<CartWidget> createState() => _CartWidgetState();
 }
 
 class _CartWidgetState extends State<CartWidget> {
-  int number=1;
+  late int number;
+  @override
+  void initState() {
+    number=1;
+    number=widget.qty;
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     final size =MediaQuery.of(context).size;

@@ -43,6 +43,7 @@ class _CheckoutState extends State<Checkout> {
               name: widget.name,
               price: widget.price,
               description: widget.description,
+              qty: selectedQty,
               onChanged: (v) {
                 setState(() {
                   selectedQty =v;

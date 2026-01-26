@@ -1,27 +1,39 @@
 import 'package:flutter/material.dart';
 
 class CustomTextField extends StatelessWidget {
-  final String hint;
-  final TextInputType keyboardType;
+  final String label;
+  final TextEditingController controller;
 
-  const CustomTextField({
-    Key? key,
-    required this.hint,
-    this.keyboardType = TextInputType.text,
-  }) : super(key: key);
+  const CustomTextField({super.key, required this.label, required this.controller});
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      keyboardType: keyboardType,
+    return TextFormField(
+      controller: controller,
+      validator: (v) {
+        if (v == null || v.trim().isEmpty) {
+          return "Please fill the field";
+        }
+        return null;
+      },
+
       decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: const TextStyle(color: Colors.grey),
+        hintText: label,
+        hintStyle: TextStyle(
+          fontFamily: "TenorSans",
+          color: Colors.grey.shade700,
+        ),
         enabledBorder: const UnderlineInputBorder(
           borderSide: BorderSide(color: Colors.grey),
         ),
         focusedBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(color: Colors.black, width: 1.5),
+          borderSide: BorderSide(color: Colors.black),
+        ),
+        errorBorder: const UnderlineInputBorder(
+          borderSide: BorderSide(color: Colors.red),
+        ),
+        focusedErrorBorder: const UnderlineInputBorder(
+          borderSide: BorderSide(color: Colors.red),
         ),
       ),
     );
